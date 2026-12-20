@@ -1,0 +1,18 @@
+@use "variables" as *;
+
+// Mobile first: write the mobile styles normally,
+// then add bigger screens with these mixins.
+
+// Tablet and up (>= 768px)
+@mixin tablet {
+  @media (min-width: $bp-md) {
+    @content;
+  }
+}
+
+// Desktop and up (>= 992px)
+@mixin desktop {
+  @media (min-width: $bp-lg) {
+    @content;
+  }
+}

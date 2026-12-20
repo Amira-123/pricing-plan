@@ -1,0 +1,70 @@
+@use "../../../styles/variables" as *;
+@use "../../../styles/mixins" as *;
+
+.billing-toggle {
+  // Mobile: full width, the two buttons share the space
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  background-color: $toggleBg;
+  border: 1px solid $borderColor;
+  border-radius: 0.6rem;
+
+  // Tablet and up: only as wide as its buttons
+  @include tablet {
+    display: inline-flex;
+    width: auto;
+  }
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: $toggleText;
+
+    @include tablet {
+      flex: none;
+    }
+    background: transparent;
+    border: none;
+    border-radius: 0.45rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+
+    &:hover:not(.active) {
+      color: #111827;
+    }
+
+    &.active {
+      color: #ffffff;
+      background-color: $primaryColor;
+    }
+
+    &:focus-visible {
+      outline: 2px solid rgba($primaryColor, 0.4);
+      outline-offset: 2px;
+    }
+  }
+
+  .badge {
+    padding: 0.1rem 0.45rem;
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: $primaryColor;
+    background-color: $toggleBadgeBg;
+    border-radius: 999px;
+  }
+
+  .active .badge {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.22);
+  }
+}
