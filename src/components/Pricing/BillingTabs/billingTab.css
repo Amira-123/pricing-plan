@@ -1,0 +1,51 @@
+/* Mobile: full width, the two buttons share the space */
+.billing-toggle {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  padding: 4px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+
+.billing-toggle__option {
+  flex: 1;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  text-transform: capitalize;
+  color: var(--color-muted);
+  border-radius: var(--radius-control);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.billing-toggle__option:hover:not(.billing-toggle__option--active) {
+  color: var(--color-text);
+}
+
+.billing-toggle__option--active {
+  color: var(--color-surface);
+  background-color: var(--color-primary);
+}
+
+.billing-toggle__option:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* Tablet and up: only as wide as its buttons */
+@media (min-width: 768px) {
+  .billing-toggle {
+    align-self: flex-start;
+    width: auto;
+  }
+
+  .billing-toggle__option {
+    flex: none;
+  }
+}
